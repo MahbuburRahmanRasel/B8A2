@@ -1,0 +1,56 @@
+{
+
+ // Visit https://aka.ms/tsconfig to read more about this file
+
+ "compilerOptions": {
+
+ // File Layout
+
+  "rootDir": "./src", //change 
+  "outDir": "./dist", //change
+
+
+ "module": "esnext", //change 
+"target": "esnext",
+ "moduleResolution": "bundler", //change
+"types": ["node"], //change
+
+// For nodejs:
+
+// "lib": ["esnext"],
+
+ // "types": ["node"],
+
+// and npm install -D @types/node
+
+  
+ // Other Outputs
+
+ "sourceMap": true,
+"declaration": true,
+ "declarationMap": true,
+
+  
+ // Stricter Typechecking Options
+
+ "noUncheckedIndexedAccess": true,
+ "exactOptionalPropertyTypes": true,
+
+  
+  
+
+ // Recommended Options
+
+ "strict": true,
+ "jsx": "react-jsx",
+ "verbatimModuleSyntax": true,
+ "isolatedModules": true,
+ "noUncheckedSideEffectImports": true,
+ "moduleDetection": "force",
+ "skipLibCheck": true,
+
+ },
+
+ "include": ["src/**/*.ts"], //change 
+ "exclude": ["node_modules", "dist"] //change
+}
