@@ -2,33 +2,38 @@ import type { Request, Response } from "express";
 import { event_service } from "./event.service.js";
 
 
+const create_event = async (req: Request, res: Response)=>{
+    const result = await event_service.create_event_into_db(req.body, req.user!.id)
 
- const create_event = async (req: Request, res: Response)=>{
-     try {
-        const result = await event_service.create_event_into_db( req.body)
-    
-  //console.log(result);
-  res.status(201).json({
-    success: true,
-    message: "Event Created",
-     data: result.rows[0],
-  });
-  } catch (error : any) {
-    res.status(500).json({
-    success: false,
-    message: error?.message,
-    error: error,
-  });
-  }
+    res.status(201).json({
+        success: true,
+        message: "Event created successfully",
+        data: result,
+    });
 };
 
+const get_all_events = async (req: Request, res: Response)=>{
+    const result = await event_service.get_all_events_from_db(req.query.search as string | undefined)
 
+    res.status(200).json({
+        success: true,
+        message: "Events retrieved successfully",
+        data: result,
+    });
+};
 
+const get_single_event = async (req: Request, res: Response)=>{
+    const result = await event_service.get_single_event_from_db(Number(req.params.id))
 
-
-
-
+    res.status(200).json({
+        success: true,
+        message: "Event retrieved successfully",
+        data: result,
+    });
+};
 
 export const event_controller = {
     create_event,
+    get_all_events,
+    get_single_event,
 }

@@ -5,8 +5,5 @@ export interface Ievent  {
     date	: Date;
     location : string;	
     total_seats	: number;
-    available_seats	: number;
     price : number ;
 }
-
-	
