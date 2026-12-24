@@ -1,15 +1,14 @@
-import { app } from "./app";
-import { initDB } from "./config/db";
-import config from "./config/env";
-
+import { app } from "./app.js";
+import { initDB } from "./config/db.js";
+import config from "./config/env.js";
 
 
 const main = async()=>{
-  initDB();
+  await initDB();
   app.listen(config.port, () => {
-  console.log(`Example app listening on port ${config.port}`);
+  console.log(`EventHive API listening on port ${config.port}`);
 });
  
 }
 
-main()
+main().catch(() => process.exit(1))
