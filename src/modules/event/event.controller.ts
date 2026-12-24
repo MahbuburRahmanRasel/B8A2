@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { event_service } from "./event.service";
+import { event_service } from "./event.service.js";
 
 
 

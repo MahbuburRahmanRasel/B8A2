@@ -1,17 +1,10 @@
-import bcrypt from "bcryptjs";
-
+import bcrypt from "bcrypt";
 import  jwt  from "jsonwebtoken";
-import config from "../../config/env";
-import { pool } from "../../config/db";
-import type { Iuser } from "./auth.interface";
+import config from "../../config/env.js";
+import { pool } from "../../config/db.js";
+import { AppError } from "../../utils/AppError.js";
+import type { IjwtUser, Ilogin, Iuser } from "./auth.interface.js";
 
-
-
-
-const secret = config.jwt_secret
-if (!secret) {
-  throw new Error("JWT_SECRET is required");
-}
 
 const signup_user_intodb = async (payload: Iuser )=>{
 
@@ -19,55 +12,47 @@ const signup_user_intodb = async (payload: Iuser )=>{
     const role = payload.role ?? "attendee";
 
     const hashPassword = await bcrypt.hash(password, 10)
-    
 
-  const result = await pool.query(
+    // ON CONFLICT also covers two signups with the same email at the same moment
+    const result = await pool.query(
     `
     INSERT INTO users (name, email, password, role) VALUES 
-    ($1,$2,$3,$4) RETURNING *
-
+    ($1,$2,$3,$4)
+    ON CONFLICT (email) DO NOTHING
+    RETURNING id, name, email, role, created_at, updated_at
     `, [name, email, hashPassword, role]
-  );
-  delete result.rows[0].password
+    );
 
-  return result
+    if (result.rowCount === 0) {
+        throw new AppError(409, "Email is already registered")
+    }
+
+    return result.rows[0]
 }
 
-const loginuser_into_db = async(payload: {email: string , password : string})=>{
+const loginuser_into_db = async(payload: Ilogin)=>{
     //check user exists 
     const {email, password} = payload
-    const user = await pool.query(
+    const result = await pool.query(
         `
-        SELECT * From users WHERE email = $1
+        SELECT id, name, email, role, password FROM users WHERE email = $1
         `, [email]
     ); 
-    
+    const user = result.rows[0]
 
-    if (user.rowCount===0){
-        throw new Error ("Invalid Credintial")
+    // same message for both cases, so nobody can find out which emails exist
+    if (!user || !(await bcrypt.compare(password, user.password))){
+        throw new AppError(401, "Invalid email or password")
     }
-    // check password if match 
-    const matchPawword = await bcrypt.compare(password,user.rows[0].password)
-    if(!matchPawword){
-        throw new Error ("password does not match")
-    }
-    // check the user status 
-    if(user.rows[0].is_active){
-        throw new Error("Access Denied!!")
 
-    }
     // if pass all generate jwt token 
-    const jwtPayload = {
-        id: user.rows[0].id ,
-        name : user.rows[0].name,
-        email: user.rows[0].email
+    const jwtPayload: IjwtUser = { id: user.id, role: user.role }
+    const token = jwt.sign(jwtPayload, config.jwt_secret, {expiresIn: config.jwt_expires_in})
 
+    return {
+        token,
+        user : { id: user.id, name: user.name, email: user.email, role: user.role }
     }
-    const accessToken = jwt.sign(jwtPayload, secret, {expiresIn:"1d"})
-    delete user.rows[0].password
-    delete user.rows[0].created_at
-    delete user.rows[0].updated_at
-    return {accessToken,user : user.rows[0]}
 };
 
 export const auth_serivce = {

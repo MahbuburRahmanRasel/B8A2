@@ -1,6 +1,6 @@
-import bcrypt from "bcryptjs";
-import type { Ievent } from "./event.interface";
-import { pool } from "../../config/db";
+import bcrypt from "bcrypt";
+import type { Ievent } from "./event.interface.js";
+import { pool } from "../../config/db.js";
 
 
 const create_event_into_db = async (payload: Ievent )=>{

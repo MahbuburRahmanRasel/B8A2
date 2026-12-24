@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { event_controller } from "./event.controller";
+import { event_controller } from "./event.controller.js";
 
 
 

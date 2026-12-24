@@ -1,10 +1,7 @@
-import express, {
-  type Application,
-  type Request,
-  type Response,
-} from "express";
-import { auth_route } from "./modules/auth/auth.route";
-import { event_route } from "./modules/event/event.route";
+import express, { type Application } from "express";
+import { error_handler, not_found } from "./middleware/error.middleware.js";
+import { auth_route } from "./modules/auth/auth.route.js";
+import { event_route } from "./modules/event/event.route.js";
 
 
 
@@ -17,3 +14,10 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/v1/auth", auth_route)
 app.use("/api/v1/events",event_route)
+
+// These two must stay last
+app.use(not_found)
+app.use(error_handler)
+
+// Vercel looks for a default export in this file
+export default app
