@@ -4,8 +4,8 @@ REST API for an event and ticket booking platform. Organizers publish events, at
 
 | | Link |
 | :--- | :--- |
-| Live API | _add your Vercel URL here_ |
-| Interview video | _add your Google Drive or YouTube link here_ |
+| Live API | [url](https://assignment-2-psi-weld.vercel.app) |
+| Interview video | [url](https://drive.google.com/drive/folders/1UCYBsi3JHUGRvj4IwquMTO4OYAnxn_zr?usp=sharing) |
 
 ## Features
 
@@ -18,7 +18,7 @@ REST API for an event and ticket booking platform. Organizers publish events, at
 
 ## Tech stack
 
-Node.js (22.x or 24.x), TypeScript in strict mode, Express 5, PostgreSQL with the native `pg` driver and raw parameterized SQL, bcrypt, jsonwebtoken, Zod.
+Node.js (22.x), TypeScript in strict mode, Express 5, PostgreSQL with the native `pg` driver and raw parameterized SQL, bcrypt, jsonwebtoken, Zod.
 
 ## Setup
 
@@ -28,7 +28,7 @@ Node.js (22.x or 24.x), TypeScript in strict mode, Express 5, PostgreSQL with th
    npm install
    ```
 
-2. Copy `.env.example` to `.env` and fill in your own values.
+2. Copy `.env.example` to `.env` and fill in required values.
 
 3. Start the development server. It creates the database tables if they do not exist yet.
 

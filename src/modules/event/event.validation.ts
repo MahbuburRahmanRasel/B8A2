@@ -14,7 +14,7 @@ export const create_event_schema = z.object({
   date: event_date,
   location: required_text(255),
   total_seats: positive_int(),
-  // NUMERIC(10, 2) holds at most 99999999.99
+
   price: z.number().min(0, "Must be 0 or greater").max(99999999.99, "Is too large"),
 });
 
