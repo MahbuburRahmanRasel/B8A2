@@ -32,8 +32,30 @@ const get_single_event = async (req: Request, res: Response)=>{
     });
 };
 
+const update_event = async (req: Request, res: Response)=>{
+    const result = await event_service.update_event_into_db(Number(req.params.id), req.body, req.user!.id)
+
+    res.status(200).json({
+        success: true,
+        message: "Event updated successfully",
+        data: result,
+    });
+};
+
+const delete_event = async (req: Request, res: Response)=>{
+    await event_service.delete_event_from_db(Number(req.params.id), req.user!.id)
+
+    res.status(200).json({
+        success: true,
+        message: "Event deleted successfully",
+        data: null,
+    });
+};
+
 export const event_controller = {
     create_event,
     get_all_events,
     get_single_event,
+    update_event,
+    delete_event,
 }
